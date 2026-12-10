@@ -21,7 +21,7 @@ I turned a messy handout into a course outline, slides, and a quiz without leavi
 |---|---|---|
 | Price | $24 one-time | Typical subscription |
 | Output | Outline + slides + quiz from your own material | Templates, hosting, selling tools |
-| Privacy | Local only, your material never uploaded | Material uploaded to their cloud |
+| Privacy | Local only, your material never uploaded to us | Material uploaded to their cloud |
 | File format | Markdown + printable HTML (print to PDF) | Often .pptx or proprietary |
 
 ## Comparison copy
