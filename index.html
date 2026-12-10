@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="Turn notes, handouts, or a web page into a course outline, slides, and a section quiz with your own Gemini key. Preview as Markdown or HTML and export. No servers, no accounts, no telemetry." />
+  <title>CourseKit — Materials to course slides and quizzes</title>
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="icon" href="icons/icon-192.svg" />
+  <link rel="apple-touch-icon" href="icons/icon-192.svg" />
+  <meta name="theme-color" content="#0891b2" />
+  <link rel="stylesheet" href="css/base.css" />
+  <link rel="stylesheet" href="css/themes.css" />
+</head>
+<body data-theme="light">
+  <header class="topbar">
+    <div class="brand">
+      <img src="icons/icon-44.svg" alt="" width="28" height="28" />
+      <div>
+        <h1>CourseKit</h1>
+        <p class="tagline">Materials to course slides and quizzes</p>
+      </div>
+    </div>
+    <nav id="nav"></nav>
+  </header>
+
+  <main id="module-mount"></main>
+
+  <footer>
+    <p class="muted">CourseKit — Materials to course slides and quizzes. All data stays on your device.</p>
+  </footer>
+
+  <script>window.PRODUCT_CONFIG = {
+  "name": "CourseKit",
+  "modules": [
+    "db",
+    "stats",
+    "csv-export",
+    "gemini-extract",
+    "settings",
+    "limit",
+    "course"
+  ],
+  "primaryTab": "course",
+  "modulesCfg": {
+    "db": {
+      "name": "coursekit",
+      "version": 1,
+      "stores": [
+        {
+          "name": "courses",
+          "keyPath": "id",
+          "autoIncrement": true,
+          "indexes": [
+            { "name": "subject", "keyPath": "subject" },
+            { "name": "createdAt", "keyPath": "createdAt" }
+          ]
+        }
+      ]
+    },
+    "stats": {
+      "source": "courses",
+      "metrics": [
+        { "key": "count", "label": "Courses", "op": "count" },
+        { "key": "chapters", "label": "Chapters", "op": "sum", "field": "chapters" },
+        { "key": "avg", "label": "Avg chapters", "op": "avg", "field": "chapters" }
+      ],
+      "table": { "title": "By subject", "columns": ["Subject", "Courses"], "rows": "cat", "groupBy": "subject", "sumField": "id" }
+    },
+    "csv-export": {
+      "columns": ["title", "subject", "chapters", "questions", "format", "createdAt"],
+      "source": "courses",
+      "fileName": "coursekit-courses.csv",
+      "jsonFileName": "coursekit-courses.json"
+    },
+    "settings": {
+      "storageKey": "coursekit_ai_key",
+      "providers": [
+        { "id": "gemini", "label": "Gemini", "supported": true },
+        { "id": "openai", "label": "OpenAI", "supported": false },
+        { "id": "anthropic", "label": "Anthropic", "supported": false }
+      ]
+    },
+    "limit": { "prefix": "coursekit_ai_", "max": 20 }
+  },
+  "ai": {
+    "prompt": "You are a course designer. From the material the user pastes, produce a compact course. Respond with JSON only, no markdown fences, using exactly these keys: \"outline\" (Markdown outline with 3-6 chapters, each with 2-4 bullet points), \"slides\" (Markdown slide deck, one slide per chapter, use \"## Slide N: title\" headings with 3-5 short bullets each, plus a closing summary slide), \"quiz\" (an array of 3 objects, each {\"q\": question text, \"options\": array of 4 strings, \"answer\": the correct option text, \"explain\": one sentence}). Keep every field in plain English. JSON only.",
+    "required": ["outline", "slides", "quiz"],
+    "mock": {
+      "outline": "## 1. Getting started\n- What this course covers\n- Who it is for\n- How to use the slides\n## 2. Core concept\n- Definition\n- Two worked examples\n## 3. Practice\n- Guided exercise\n- Common mistakes\n- Self-check checklist",
+      "slides": "## Slide 1: Title and goals\n- What you will learn\n- Time needed\n- Materials\n## Slide 2: Core concept\n- Definition\n- Example A\n- Example B\n- What it is not\n## Slide 3: Practice\n- Guided exercise\n- Common mistakes\n- Self-check\n## Slide 4: Summary\n- Key takeaways\n- Next steps",
+      "quiz": [
+        { "q": "What is the first step in the practice section?", "options": ["Read the outline", "Do the guided exercise", "Skip to the quiz", "Review the glossary"], "answer": "Do the guided exercise", "explain": "Practice follows the concept, so the guided exercise comes first." },
+        { "q": "How many chapters does the mock outline have?", "options": ["2", "3", "5", "7"], "answer": "3", "explain": "The mock outline lists three chapters." },
+        { "q": "Which item belongs in the summary slide?", "options": ["New examples", "Key takeaways", "A new topic", "References only"], "answer": "Key takeaways", "explain": "The summary slide recaps key takeaways." }
+      ]
+    }
+  },
+  "about": {
+    "name": "CourseKit",
+    "body": "<p>CourseKit turns your materials into course content. Paste handout notes, a syllabus, or a web page, pick a subject and level, and it builds a course outline, a slide deck, and a section quiz. You can then export Markdown or a printable HTML deck. No servers, no accounts, no telemetry — your materials stay on your device.</p><h3>AI</h3><p>Course generation uses a bring-your-own-key model: requests go directly from your browser to Gemini. We are not in the middle, we do not store your key, and your key is held only for the session.</p><h3>Export</h3><p>You can export Markdown files or a printable HTML deck. The HTML deck is meant to be printed to PDF from your browser. CourseKit does not produce PowerPoint (.pptx) files.</p><h3>Limits</h3><p>Free plan allows up to 2 courses per month and 20 AI generations per month (soft limit). Pro removes the limits.</p><h3>Scope</h3><p>v1 does not host or sell courses. Course hosting and selling is out of scope.</p>"
+  },
+  "vendorFsrs": false
+};
+</script>
+  <script type="module" src="js/boot.js"></script>
+</body>
+</html>

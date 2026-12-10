@@ -1,0 +1,53 @@
+{
+  "name": "CourseKit",
+  "shortName": "CourseKit",
+  "tagline": "Materials to course slides and quizzes",
+  "description": "Turn notes, handouts, or a web page into a course outline, slides, and a section quiz with your own Gemini key. Preview as Markdown or HTML and export. No servers, no accounts, no telemetry.",
+  "theme": "#0891b2",
+  "category": "Productivity",
+  "price": "24",
+  "currency": "USD",
+  "platforms": ["PWA", "Microsoft Store"],
+  "iconShape": "doc",
+  "free": { "text": "Up to 2 courses/month + AI generation", "aiLimit": "up to 20 AI generations/month" },
+  "pro": { "text": "Everything in Free, no monthly limits", "price": "$24 once" },
+  "features": [
+    "Paste notes, a handout, or a web page and turn it into a course",
+    "Generates outline + slide deck + section quiz in one pass",
+    "Preview as Markdown or a printable HTML deck",
+    "Export Markdown or printable HTML (print to PDF from your browser)",
+    "Bring-your-own-key Gemini, session-only, zero upload",
+    "Local IndexedDB storage with CSV/JSON export"
+  ],
+  "facts": [
+    { "label": "Storage", "value": "100% on-device (IndexedDB), zero upload" },
+    { "label": "AI", "value": "Bring-your-own-key Gemini — we are not in the middle" },
+    { "label": "Export", "value": "Markdown + printable HTML deck (print to PDF)" },
+    { "label": "Price", "value": "$24 one-time (Pro); Free tier with soft monthly limits" },
+    { "label": "Privacy", "value": "No servers, no accounts, no telemetry" }
+  ],
+  "comparison": {
+    "title": "CourseKit vs course-builder SaaS",
+    "headers": ["CourseKit", "Course-builder SaaS"],
+    "rows": [
+      ["$24 once", "$20–50+/month (typical subscription)"],
+      ["Outline + slides + quiz from your own material", "Templates + hosting + selling tools"],
+      ["Local-only, your material never uploaded", "Material uploaded to their cloud"]
+    ]
+  },
+  "faq": [
+    { "q": "Does it produce PowerPoint files?", "a": "No. It exports Markdown and a printable HTML deck. You print the HTML deck to PDF from your browser. No .pptx is produced." },
+    { "q": "Can it host or sell courses?", "a": "No. v1 generates course content only. Hosting and selling are out of scope." },
+    { "q": "Where is my material stored?", "a": "On your device in IndexedDB. Nothing is uploaded and your material never leaves your device." },
+    { "q": "What does Pro cost?", "a": "$24 one-time, no subscription." }
+  ],
+  "differentiator": "One-time price + local-first generation of outline, slides and quiz from your own material, with an honest export (Markdown / printable HTML, no .pptx).",
+  "keywords": ["course", "slides", "quiz", "teaching", "education", "lesson plan", "learning", "local", "privacy"],
+  "jsonldType": "SoftwareApplication",
+  "social": "CourseKit: notes to course outline, slides and quiz, $24 once, zero upload.",
+  "ai": "Google Gemini (bring your own key)",
+  "crossLinks": [
+    { "name": "VocalSmith (course narration and voice-over)", "url": "", "note": "link added at release" },
+    { "name": "Notion course-outline template", "url": "", "note": "link added at release" }
+  ]
+}
